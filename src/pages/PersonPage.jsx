@@ -742,7 +742,7 @@ export default function PersonPage() {
               </button>
             </div>
 
-            <div>
+            <div className="min-w-0 w-full">
               <label className="block text-[10px] font-bold text-neutral-500 uppercase mb-1 tracking-wider">
                 Date
               </label>
@@ -750,7 +750,7 @@ export default function PersonPage() {
                 type="date"
                 value={entryDate}
                 onChange={(e) => setEntryDate(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+                className="modal-date-input w-full min-w-0 max-w-full px-3 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
               />
             </div>
 

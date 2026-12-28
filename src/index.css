@@ -327,6 +327,20 @@ select {
   transition-duration: 160ms;
 }
 
+.modal-date-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+}
+
+.modal-date-input::-webkit-date-and-time-value {
+  min-height: 1.2em;
+  text-align: left;
+}
+
 button:not(:disabled),
 a {
   cursor: pointer;
