@@ -1,10 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSettings } from '../contexts/SettingsContext'
 import { useAuth } from '../contexts/AuthContext'
 import { toast } from '../components/Toast'
-import { checkDatabaseSchema } from '../lib/api'
-import { SUPABASE_SCHEMA_SQL } from '../lib/schemaSql'
 import {
   ArrowLeft,
   Shield,
@@ -13,11 +11,6 @@ import {
   Plus,
   LogOut,
   User,
-  Database,
-  Copy,
-  Check,
-  ExternalLink,
-  RefreshCw,
 } from 'lucide-react'
 
 export default function SettingsPage() {
@@ -25,15 +18,6 @@ export default function SettingsPage() {
   const { settings, updateSettings } = useSettings()
   const { user, signOut } = useAuth()
   const [saving, setSaving] = useState(false)
-  const [copied, setCopied] = useState(false)
-  const [checking, setChecking] = useState(false)
-  const [dbReady, setDbReady] = useState(null)
-
-  useEffect(() => {
-    checkDatabaseSchema().then((res) => {
-      setDbReady(res.ready)
-    })
-  }, [])
 
   const handleToggle = async (key) => {
     setSaving(true)
@@ -44,31 +28,6 @@ export default function SettingsPage() {
       toast('Setting updated', 'success')
     }
     setSaving(false)
-  }
-
-  const handleCopySql = async () => {
-    try {
-      await navigator.clipboard.writeText(SUPABASE_SCHEMA_SQL)
-      setCopied(true)
-      toast('SQL script copied to clipboard', 'success')
-      setTimeout(() => setCopied(false), 2500)
-    } catch {
-      toast('Could not copy automatically', 'warning')
-    }
-  }
-
-  const handleCheckDatabase = async () => {
-    setChecking(true)
-    try {
-      const res = await checkDatabaseSchema()
-      setDbReady(res.ready)
-      toast(res.ready ? 'Database connection is working' : 'Could not connect to the database', res.ready ? 'success' : 'error')
-    } catch (error) {
-      setDbReady(false)
-      toast(`Database check failed: ${error.message}`, 'error')
-    } finally {
-      setChecking(false)
-    }
   }
 
   const handleLogout = async () => {
@@ -89,7 +48,7 @@ export default function SettingsPage() {
         </button>
         <div>
           <h1 className="text-base font-bold text-neutral-900 tracking-tight">Settings</h1>
-          <p className="text-xs text-neutral-500 font-medium">Preferences & database</p>
+          <p className="text-xs text-neutral-500 font-medium">Preferences</p>
         </div>
         </div>
       </div>
@@ -116,62 +75,6 @@ export default function SettingsPage() {
             <LogOut className="w-3 h-3" />
             <span>Sign Out</span>
           </button>
-        </div>
-
-        {/* Database Section */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between px-0.5">
-            <h2 className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1">
-              <Database className="w-3 h-3" />
-              <span>Database</span>
-            </h2>
-            <span
-              className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${
-                dbReady
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  : 'bg-amber-50 text-amber-700 border-amber-200'
-              }`}
-            >
-              {dbReady ? 'Connected' : 'Disconnected'}
-            </span>
-          </div>
-
-          <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/60 shadow-card space-y-3">
-            <p className="text-[11px] text-neutral-600 leading-relaxed">
-              {dbReady
-                ? 'Business records are loaded from the shared Supabase database.'
-                : 'Business records are not loaded from this device. Reconnect to Supabase to view or save data.'}
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={handleCopySql}
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] font-bold shadow-sm active:scale-95 transition-all"
-              >
-                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                <span>{copied ? 'Copied!' : 'Copy SQL'}</span>
-              </button>
-
-              <a
-                href="https://supabase.com/dashboard/project/akehudqkkpddhyzhtojj/sql/new"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-800 text-[10px] font-bold transition-all"
-              >
-                <span>Supabase SQL</span>
-                <ExternalLink className="w-2.5 h-2.5 text-neutral-500" />
-              </a>
-            </div>
-
-            <button
-              onClick={handleCheckDatabase}
-              disabled={checking}
-              className="w-full py-2 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-800 text-[10px] font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3 h-3 ${checking ? 'animate-spin' : ''}`} />
-              <span>{checking ? 'Checking...' : 'Check Database'}</span>
-            </button>
-          </div>
         </div>
 
         {/* Permissions */}
