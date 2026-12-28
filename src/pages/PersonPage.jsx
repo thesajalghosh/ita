@@ -718,7 +718,7 @@ export default function PersonPage() {
                 type="button"
                 onClick={handleAddCalculation}
                 disabled={saving || !calcName.trim()}
-                className="w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
+                className="primary-action w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
               >
                 {saving ? 'Creating...' : 'Save Column'}
               </button>
@@ -827,7 +827,7 @@ export default function PersonPage() {
                 type="button"
                 onClick={handleAddEntry}
                 disabled={saving}
-                className="w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
+                className="primary-action w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
               >
                 {saving ? 'Saving...' : 'Save Entry'}
               </button>
@@ -945,7 +945,7 @@ export default function PersonPage() {
                 type="button"
                 onClick={handleEditEntry}
                 disabled={saving}
-                className="w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
+                className="primary-action w-full py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white font-bold text-xs shadow-md active:scale-[0.98] transition-all disabled:opacity-40"
               >
                 {saving ? 'Updating...' : 'Update Entry'}
               </button>

@@ -300,6 +300,20 @@ html[data-theme="dark"] .col-entry {
   border-color: #374151 !important;
 }
 
+html[data-theme="dark"] .primary-action,
+html[data-theme="dark"] .primary-action:hover,
+html[data-theme="dark"] .primary-action:active {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22) !important;
+}
+
+html[data-theme="dark"] .primary-action:disabled {
+  background-color: #374151 !important;
+  color: #9ca3af !important;
+  box-shadow: none !important;
+}
+
 html[data-theme="dark"] ::-webkit-scrollbar-thumb {
   background: #4b5563;
 }
