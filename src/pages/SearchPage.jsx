@@ -38,8 +38,9 @@ export default function SearchPage() {
           event.preventDefault()
           handleSearch(query)
         }}
-        className="glass border-b border-neutral-200/60 px-4 py-3 flex items-center gap-2 sticky top-0 z-20 shadow-card"
+        className="app-header px-4 pb-3"
       >
+        <div className="app-header-inner flex items-center gap-2">
         <button
           type="button"
           onClick={() => navigate(-1)}
@@ -73,9 +74,10 @@ export default function SearchPage() {
             </button>
           )}
         </div>
+        </div>
       </form>
 
-      <div className="px-4 py-5 max-w-lg mx-auto">
+      <div className="px-4 md:px-7 py-5 max-w-5xl mx-auto">
         {loading ? (
           <div className="py-16">
             <LoadingSpinner message="Searching records..." />
@@ -100,7 +102,7 @@ export default function SearchPage() {
               Found {results.length} {results.length === 1 ? 'person' : 'persons'}
             </p>
 
-            <div className="space-y-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {results.map((person) => {
                 const cat = CATEGORIES[person.category]
                 return (

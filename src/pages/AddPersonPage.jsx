@@ -79,31 +79,33 @@ export default function AddPersonPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-10">
       {/* Header */}
-      <div className="glass border-b border-neutral-200/60 px-3 py-2.5 flex items-center justify-between sticky top-0 z-20 shadow-card">
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={() => navigate(-1)}
-            type="button"
-            className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 transition-all flex items-center justify-center text-neutral-600"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <div>
-            <h1 className="text-sm font-bold text-neutral-900 tracking-tight">Add Person</h1>
-            <p className="text-[10px] text-neutral-400 font-medium">Add to {currentCategory.name}</p>
+      <div className="app-header px-3 md:px-7 pb-3">
+        <div className="app-header-inner flex items-center justify-between">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              onClick={() => navigate(-1)}
+              type="button"
+              className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 transition-all flex items-center justify-center text-neutral-600 shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-sm font-bold text-neutral-900 tracking-tight">Add Person</h1>
+              <p className="text-[10px] text-neutral-400 font-medium truncate">Add to {currentCategory.name}</p>
+            </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-100 border border-neutral-200/60">
-          <div className={`w-4 h-4 rounded-md ${currentCategory.color} text-white flex items-center justify-center`}>
-            <IconComp className="w-2.5 h-2.5" />
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-neutral-100 border border-neutral-200/60 shrink-0">
+            <div className={`w-4 h-4 rounded-md ${currentCategory.color} text-white flex items-center justify-center`}>
+              <IconComp className="w-2.5 h-2.5" />
+            </div>
+            <span className="text-[10px] font-bold text-neutral-700">{currentCategory.name}</span>
           </div>
-          <span className="text-[10px] font-bold text-neutral-700">{currentCategory.name}</span>
         </div>
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="px-3 py-5 max-w-lg mx-auto space-y-3">
+      <form onSubmit={handleSubmit} className="px-3 md:px-7 py-5 max-w-2xl mx-auto space-y-3">
         {/* Category Banner */}
         <div className="bg-white rounded-2xl p-3 border border-neutral-200/60 shadow-card flex items-center gap-3">
           <div className={`w-10 h-10 rounded-xl ${currentCategory.color} text-white flex items-center justify-center shrink-0 shadow-sm`}>

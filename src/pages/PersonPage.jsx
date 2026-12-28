@@ -362,8 +362,8 @@ export default function PersonPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-20">
       {/* ─── Sticky Header ─── */}
-      <div className="glass border-b border-neutral-200/60 px-4 py-3 sticky top-0 z-20 shadow-card">
-        <div className="flex items-center justify-between gap-2">
+      <div className="app-header px-4 md:px-7 pb-3">
+        <div className="app-header-inner flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => navigate(-1)}
@@ -376,7 +376,7 @@ export default function PersonPage() {
                 <h1 className="text-sm font-bold text-neutral-900 truncate">
                   {person.name}
                 </h1>
-                <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${category?.colorLight} ${category?.colorText} border ${category?.colorBorder}`}>
+                <span className={`hidden sm:inline-flex text-[9px] font-bold px-2 py-1 rounded-full shrink-0 ${category?.colorLight} ${category?.colorText} border ${category?.colorBorder}`}>
                   {category?.name}
                 </span>
               </div>
@@ -393,14 +393,14 @@ export default function PersonPage() {
             {person.phone && (
               <a
                 href={`tel:${person.phone}`}
-                className="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 active:scale-95 transition-all flex items-center justify-center text-emerald-600 border border-emerald-200/60"
+                className="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 transition-all flex items-center justify-center text-emerald-600 border border-emerald-200/60"
               >
                 <Phone className="w-3 h-3" />
               </a>
             )}
             <button
               onClick={handleExport}
-              className="w-7 h-7 rounded-lg bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 transition-all flex items-center justify-center text-neutral-600"
+              className="w-9 h-9 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 transition-all flex items-center justify-center text-neutral-600"
             >
               <Download className="w-3 h-3" />
             </button>
@@ -408,7 +408,7 @@ export default function PersonPage() {
         </div>
       </div>
 
-      <div className="px-4 py-4 space-y-4 max-w-lg mx-auto">
+      <div className="px-4 md:px-7 py-4 space-y-4 max-w-5xl mx-auto">
         {person.category === 'ita_sell' ? (
           /* Specialized Weekly ITA Sales & Payment System for ITA Sell Person */
           <ItaSellWeeklyView person={person} onRefreshDashboard={loadData} />
@@ -470,7 +470,7 @@ export default function PersonPage() {
               className={`pb-2 ${
                 calculations.length > 3
                   ? 'flex gap-2 overflow-x-auto snap-x snap-mandatory scrollbar-none'
-                  : `grid ${calculations.length === 2 ? 'grid-cols-2' : calculations.length < 2 ? 'grid-cols-1' : 'grid-cols-3'} gap-2`
+                  : `grid ${calculations.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : calculations.length < 2 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-3`
               }`}
             >
               {calculations.map((calc) => {
@@ -503,7 +503,7 @@ export default function PersonPage() {
                   >
                     {/* ── Column Header ── */}
                     <div
-                      className={`rounded-xl p-1.5 mb-1 border shadow-card ${isMoney
+                      className={`rounded-xl p-3 mb-2 border shadow-card ${isMoney
                           ? 'bg-gradient-to-br from-blue-50 to-indigo-50/80 border-blue-200/70'
                           : 'bg-gradient-to-br from-amber-50 to-orange-50/80 border-amber-200/70'
                         }`}

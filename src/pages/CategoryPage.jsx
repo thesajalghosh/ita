@@ -121,8 +121,8 @@ export default function CategoryPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
       {/* ─── Top Bar ─── */}
-      <div className="glass border-b border-neutral-200/60 px-4 pt-4 pb-4 sticky top-0 z-20 shadow-card space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="app-header px-4 md:px-7 pb-4 space-y-3">
+        <div className="app-header-inner flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => navigate('/')}
@@ -155,7 +155,7 @@ export default function CategoryPage() {
         </div>
 
         {/* Search */}
-        <div className="relative">
+        <div className="relative max-w-5xl mx-auto">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400" />
           <input
             type="text"
@@ -176,7 +176,7 @@ export default function CategoryPage() {
         </div>
 
         {/* Sort Pills */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between max-w-5xl mx-auto">
           <span className="text-xs font-semibold text-neutral-500">Sort by</span>
           <div className="flex items-center gap-0.5 bg-neutral-100/60 p-0.5 rounded-lg border border-neutral-200/50">
             {sortOptions.map((opt) => {
@@ -202,7 +202,7 @@ export default function CategoryPage() {
       </div>
 
       {/* ─── Content ─── */}
-      <div className="px-4 mt-5 max-w-lg mx-auto">
+      <div className="px-4 md:px-7 mt-5 max-w-5xl mx-auto">
         {loading ? (
           <div className="py-16">
             <LoadingSpinner message="Loading persons..." />
@@ -236,7 +236,7 @@ export default function CategoryPage() {
             </div>
           )
         ) : (
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {displayedPersons.map((person) => (
               <button
                 key={person.id}

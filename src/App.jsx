@@ -170,7 +170,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <SettingsProvider>
-          <div className="max-w-lg mx-auto min-h-screen bg-neutral-50/70 text-neutral-900 relative shadow-sm">
+          <div className="w-full max-w-[1180px] mx-auto min-h-screen bg-[#f7f8f6] text-neutral-900 relative shadow-[0_0_40px_rgba(15,23,42,0.06)]">
             <Toast />
             <DatabaseNotice />
             <AppRoutes />

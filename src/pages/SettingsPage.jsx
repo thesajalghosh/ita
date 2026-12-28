@@ -79,7 +79,8 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
       {/* Header */}
-      <div className="glass border-b border-neutral-200/60 px-4 py-3 flex items-center gap-2.5 sticky top-0 z-10 shadow-card">
+      <div className="app-header px-4 md:px-7 pb-3">
+        <div className="app-header-inner flex items-center gap-2.5">
         <button
           onClick={() => navigate(-1)}
           className="w-8 h-8 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-95 transition-all flex items-center justify-center text-neutral-600"
@@ -90,9 +91,10 @@ export default function SettingsPage() {
           <h1 className="text-base font-bold text-neutral-900 tracking-tight">Settings</h1>
           <p className="text-xs text-neutral-500 font-medium">Preferences & database</p>
         </div>
+        </div>
       </div>
 
-      <div className="px-4 py-6 max-w-lg mx-auto space-y-5">
+      <div className="px-4 md:px-7 py-6 max-w-4xl mx-auto space-y-5">
         {/* User Card */}
         <div className="bg-white rounded-2xl p-4 border border-neutral-200/60 shadow-card flex items-center justify-between">
           <div className="flex items-center gap-3">

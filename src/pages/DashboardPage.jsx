@@ -78,8 +78,8 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
       {/* ─── Top Header ─── */}
-      <div className="glass border-b border-neutral-200/60 px-4 pt-4 pb-4 sticky top-0 z-20 shadow-card space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="app-header px-4 md:px-7 pb-4 space-y-3">
+        <div className="app-header-inner flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-700 text-white flex items-center justify-center shadow-md">
               <Building2 className="w-5 h-5 text-neutral-100" />
@@ -112,7 +112,7 @@ export default function DashboardPage() {
 
         {/* Search Bar */}
         <form
-          className="relative"
+          className="relative max-w-5xl mx-auto"
           onSubmit={(event) => {
             event.preventDefault()
             handleSearch()
@@ -136,9 +136,9 @@ export default function DashboardPage() {
         </form>
       </div>
 
-      <div className="px-4 py-6 max-w-lg mx-auto space-y-7">
+      <div className="px-4 md:px-7 py-6 max-w-5xl mx-auto space-y-7 md:space-y-8">
         {/* ─── Stats Row ─── */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-3">
           <div className="bg-white rounded-2xl p-3 border border-neutral-200/60 shadow-card">
             <div className="flex items-center justify-between text-neutral-500 mb-1">
               <span className="text-[10px] font-bold uppercase tracking-wider">Total Persons</span>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
             <span className="text-xs text-neutral-500 font-medium">{categories.length} sections</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {categories.map((cat) => {
               const IconComponent = ICON_MAP[cat.icon] || HardHat
               const count = stats[cat.id]?.personCount || 0
