@@ -360,7 +360,7 @@ export default function PersonPage() {
   const balanceStatus = financialSummary ? getBalanceStatus(financialSummary.net_balance) : null
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-bottom pb-20">
       {/* ─── Sticky Header ─── */}
       <div className="app-header px-4 md:px-7 pb-3">
         <div className="app-header-inner flex items-center justify-between gap-2">
@@ -470,7 +470,7 @@ export default function PersonPage() {
               className={`pb-2 ${
                 calculations.length > 3
                   ? 'flex gap-2 overflow-x-auto snap-x snap-mandatory scrollbar-none'
-                  : `grid ${calculations.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : calculations.length < 2 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-3`
+                  : `grid ${calculations.length === 2 ? 'grid-cols-2' : calculations.length < 2 ? 'grid-cols-1' : 'grid-cols-3'} gap-1.5 sm:gap-3`
               }`}
             >
               {calculations.map((calc) => {

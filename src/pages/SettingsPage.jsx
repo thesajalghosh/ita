@@ -11,6 +11,9 @@ import {
   Plus,
   LogOut,
   User,
+  Monitor,
+  Sun,
+  Moon,
 } from 'lucide-react'
 
 export default function SettingsPage() {
@@ -19,9 +22,10 @@ export default function SettingsPage() {
   const { user, signOut } = useAuth()
   const [saving, setSaving] = useState(false)
 
-  const handleToggle = async (key) => {
+  const handleToggle = async (key, value) => {
     setSaving(true)
-    const { error } = await updateSettings({ [key]: !settings[key] })
+    const nextValue = value === undefined ? !settings[key] : value
+    const { error } = await updateSettings({ [key]: nextValue })
     if (error) {
       toast('Failed to update setting', 'error')
     } else {
@@ -36,7 +40,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-bottom pb-12">
       {/* Header */}
       <div className="app-header px-4 md:px-7 pb-3">
         <div className="app-header-inner flex items-center gap-2.5">
@@ -54,6 +58,38 @@ export default function SettingsPage() {
       </div>
 
       <div className="px-4 md:px-7 py-6 max-w-4xl mx-auto space-y-5">
+        <div className="space-y-1.5">
+          <h2 className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider px-0.5">
+            Appearance
+          </h2>
+          <div className="bg-white rounded-2xl border border-neutral-200/60 shadow-card p-3">
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: 'system', label: 'Device', icon: Monitor },
+                { id: 'light', label: 'Light', icon: Sun },
+                { id: 'dark', label: 'Dark', icon: Moon },
+              ].map((option) => {
+                const Icon = option.icon
+                const active = (settings.theme_mode || 'system') === option.id
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleToggle('theme_mode', option.id)}
+                    className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border text-xs font-bold ${
+                      active
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                        : 'border-neutral-200 bg-neutral-50 text-neutral-600'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{option.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
         {/* User Card */}
         <div className="bg-white rounded-2xl p-4 border border-neutral-200/60 shadow-card flex items-center justify-between">
           <div className="flex items-center gap-3">

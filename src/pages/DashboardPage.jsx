@@ -76,7 +76,7 @@ export default function DashboardPage() {
   const categories = Object.values(CATEGORIES)
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-bottom pb-12">
       {/* ─── Top Header ─── */}
       <div className="app-header px-4 md:px-7 pb-4 space-y-3">
         <div className="app-header-inner flex items-center justify-between">

@@ -13,12 +13,55 @@ const DEFAULT_SETTINGS = {
   allow_edit: false,
   allow_delete: false,
   show_add_column: true,
+  theme_mode: 'system',
+}
+
+export function resolveThemeMode(mode) {
+  if (mode === 'light' || mode === 'dark') return mode
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+export function applyThemeMode(mode) {
+  const resolved = resolveThemeMode(mode)
+  document.documentElement.dataset.theme = resolved
+  document.documentElement.style.colorScheme = resolved
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    resolved === 'dark' ? '#111827' : '#047857'
+  )
+  return resolved
 }
 
 export function SettingsProvider({ children }) {
   const { user } = useAuth()
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
   const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const storedMode = localStorage.getItem('theme_mode')
+    const initialMode = ['system', 'light', 'dark'].includes(storedMode)
+      ? storedMode
+      : 'system'
+    setSettings((current) => ({ ...current, theme_mode: initialMode }))
+    applyThemeMode(initialMode)
+
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const handleSystemChange = () => {
+      if (initialMode === 'system') applyThemeMode('system')
+    }
+    media?.addEventListener?.('change', handleSystemChange)
+    return () => media?.removeEventListener?.('change', handleSystemChange)
+  }, [])
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const handleSystemChange = () => {
+      if (settings.theme_mode === 'system') applyThemeMode('system')
+    }
+    media.addEventListener?.('change', handleSystemChange)
+    return () => media.removeEventListener?.('change', handleSystemChange)
+  }, [settings.theme_mode])
 
   const fetchSettings = useCallback(async () => {
     if (!user) {
@@ -70,10 +113,19 @@ export function SettingsProvider({ children }) {
   const updateSettings = async (updates) => {
     const newSettings = { ...settings, ...updates }
 
+    if (Object.prototype.hasOwnProperty.call(updates, 'theme_mode')) {
+      const themeMode = ['system', 'light', 'dark'].includes(updates.theme_mode)
+        ? updates.theme_mode
+        : 'system'
+      localStorage.setItem('theme_mode', themeMode)
+      applyThemeMode(themeMode)
+      setSettings(newSettings)
+    }
+
     if (!user) return { data: null, error: new Error('Please sign in to update settings.') }
 
     const cloudUpdates = Object.fromEntries(
-      Object.entries(updates).filter(([key]) => key !== 'show_add_column')
+      Object.entries(updates).filter(([key]) => key !== 'show_add_column' && key !== 'theme_mode')
     )
     if (Object.keys(cloudUpdates).length === 0) {
       setSettings(newSettings)

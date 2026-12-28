@@ -31,7 +31,7 @@ export default function SearchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-top safe-area-bottom pb-12">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100/50 safe-area-bottom pb-12">
       {/* Header */}
       <form
         onSubmit={(event) => {
