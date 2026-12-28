@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react'
 import Modal from './Modal'
 
-export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, message }) {
+export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, message, confirmText = 'Confirm' }) {
   if (!isOpen) return null
 
   return (
@@ -24,7 +24,7 @@ export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, mess
           onClick={onConfirm}
           className="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs active:scale-95 transition-all shadow-sm"
         >
-          Confirm
+          {confirmText}
         </button>
       </div>
     </Modal>

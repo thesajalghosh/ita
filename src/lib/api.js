@@ -184,6 +184,7 @@ export async function updatePerson(personId, updates) {
       if (isTableMissingError(error)) notifyDbStatus(true)
       return { data: null, error }
     }
+
     return data
       ? { data, error: null }
       : { data: null, error: new Error('Person was not found in the database.') }
@@ -191,6 +192,10 @@ export async function updatePerson(personId, updates) {
     if (isTableMissingError(err)) notifyDbStatus(true)
     return { data: null, error: err }
   }
+}
+
+export async function softDeletePerson(personId) {
+  return updatePerson(personId, { is_active: false })
 }
 
 export async function searchPersons(query, category = null) {
