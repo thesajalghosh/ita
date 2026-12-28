@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { toast } from '../components/Toast'
-import { Loader2, Building2, Eye, EyeOff } from 'lucide-react'
+import { Loader2, Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
   const { signIn, signUp } = useAuth()
@@ -65,9 +65,7 @@ export default function LoginPage() {
       <div className="relative w-full max-w-sm z-10">
         {/* Brand */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-neutral-700 to-neutral-800 border border-neutral-600/50 mb-3 shadow-lg">
-            <Building2 className="w-7 h-7 text-white" />
-          </div>
+          <img src="/app-icon.svg" alt="" className="w-14 h-14 rounded-2xl mb-3 shadow-lg mx-auto" />
           <h1 className="text-xl font-bold text-white tracking-tight">Brick Kiln Hisab</h1>
           <p className="text-neutral-400 text-xs mt-0.5 font-medium">Management & Daily Ledger</p>
         </div>

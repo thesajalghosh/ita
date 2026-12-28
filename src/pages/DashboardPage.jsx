@@ -19,7 +19,6 @@ import {
   Clock,
   Users,
   ChevronRight,
-  Building2,
   UserPlus,
   LayoutGrid,
 } from 'lucide-react'
@@ -81,9 +80,7 @@ export default function DashboardPage() {
       <div className="app-header px-4 md:px-7 pb-4 space-y-3">
         <div className="app-header-inner flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-700 text-white flex items-center justify-center shadow-md">
-              <Building2 className="w-5 h-5 text-neutral-100" />
-            </div>
+            <img src="/app-icon.svg" alt="" className="w-11 h-11 rounded-2xl shadow-md" />
             <div>
               <h1 className="text-base font-bold text-neutral-900 tracking-tight leading-tight">
                 Brick Kiln Hisab
